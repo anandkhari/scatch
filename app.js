@@ -1,0 +1,29 @@
+const express = require('express');
+const app = express();
+const cookieParser = require('cookie-parser');
+const path = require('path');
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+const ownersRouter = require("./routes/ownersRouter")
+const userssRouter = require("./routes/usersRoutes")
+const productsRouter = require("./routes/productsRouter")
+
+
+const db = require('./config/mongoose-connection');
+
+// ✅ fix: use __dirname, not _dirname
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+
+app.use("/owners",ownersRouter);
+app.use("/users",userssRouter);
+app.use("/products",productsRouter);
+
+app.listen(3000, () => {
+  console.log('Server is running on http://localhost:3000');
+});
